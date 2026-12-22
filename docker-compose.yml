@@ -1,0 +1,36 @@
+services:
+  # Serveur web : affiche la page du dossier ./public
+  web:
+    image: nginx:alpine
+    container_name: cinepass-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+    networks:
+      - default
+      - projet-net
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # Base de données : isolée dans le réseau interne, aucun port ouvert
+  db:
+    image: postgres:16-alpine
+    container_name: cinepass-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pg_projet_data:/var/lib/postgresql/data
+    networks:
+      - projet-net
+    restart: unless-stopped
+
+networks:
+  projet-net:
+    internal: true
+
+volumes:
+  pg_projet_data:
