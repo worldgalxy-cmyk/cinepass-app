@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinéPass — Bientôt en ligne</title>
+  <meta name="description" content="CinéPass : réservez votre place de cinéma en ligne en moins de 2 minutes.">
+  <style>
+    :root {
+      --bg: #15161c;
+      --card: #1f2129;
+      --text: #f3f1ec;
+      --muted: #a9a7a1;
+      --accent: #f2b84b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    header, main, footer { width: 100%; max-width: 960px; margin: 0 auto; padding: 24px; }
+    header { display: flex; align-items: center; gap: 12px; }
+    .logo { font-size: 1.5rem; font-weight: 800; }
+    .logo span { color: var(--accent); }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+    .badge {
+      align-self: flex-start;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .intro { color: var(--muted); font-size: 1.15rem; max-width: 600px; }
+    ul.features {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .features li { background: var(--card); border-radius: 16px; padding: 20px; }
+    .features h2 { font-size: 1.1rem; margin-bottom: 6px; }
+    .features p { color: var(--muted); font-size: 0.95rem; }
+    footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--card); }
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true" focusable="false">
+      <path d="M4 0h32a4 4 0 0 1 4 4v6a4 4 0 0 0 0 8v6a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-6a4 4 0 0 0 0-8V4a4 4 0 0 1 4-4z" fill="#f2b84b"/>
+      <circle cx="14" cy="14" r="3" fill="#15161c"/>
+      <circle cx="26" cy="14" r="3" fill="#15161c"/>
+    </svg>
+    <p class="logo">Ciné<span>Pass</span></p>
+  </header>
+
+  <main>
+    <p class="badge">Bientôt en ligne</p>
+    <h1>Votre place de cinéma,<br>réservée en <em>moins de 2 minutes</em>.</h1>
+    <p class="intro">CinéPass arrive : choisissez votre film, votre séance et votre siège, directement depuis votre téléphone ou votre ordinateur.</p>
+
+    <ul class="features">
+      <li>
+        <h2>Les films à l'affiche</h2>
+        <p>Toutes les séances du jour, filtrées par horaire et par genre.</p>
+      </li>
+      <li>
+        <h2>Le choix du siège</h2>
+        <p>Un plan de salle clair pour réserver la place qui vous plaît.</p>
+      </li>
+      <li>
+        <h2>Le billet sur mobile</h2>
+        <p>Une confirmation immédiate et un QR code à présenter à l'entrée.</p>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>CinéPass — projet DWWM, EPIE Formation · 2026</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Variables d'environnement (secrets)
+.env
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
